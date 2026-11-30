@@ -17,10 +17,12 @@ Official container images for the [Plone Aurora](https://github.com/plone/aurora
 This repository contains only the image build and release machinery; Aurora development
 happens in `plone/aurora`.
 
-The builder creates a clean frontend project with Cookieplone's `aurora_addon` template,
-pins its Aurora checkout to the version in [`version.txt`](./version.txt), installs the
-workspace, and builds the production application. `Dockerfile.builder` pins both the
-Cookieplone version (`COOKIEPLONE_VERSION`) and the
+The builder creates a clean frontend project with Cookieplone's `sub/aurora_project`
+template: a React Router app that installs `@plone/aurora` from npm, at the version in
+[`version.txt`](./version.txt), and takes the versions of its other dependencies from the
+pnpm catalog of `@plone/aurora`. It installs the project, and keeps the pnpm store in the
+image, so a project built on it downloads only what it adds. `Dockerfile.builder` pins both
+the Cookieplone version (`COOKIEPLONE_VERSION`) and the
 [cookieplone-templates](https://github.com/plone/cookieplone-templates) ref
 (`COOKIEPLONE_REPOSITORY_TAG`, a release tag or commit); bump them deliberately.
 
@@ -29,9 +31,9 @@ Cookieplone version (`COOKIEPLONE_VERSION`) and the
 For Aurora `1.0.0-alpha.27`, the release workflow publishes:
 
 - `plone/aurora:1.0.0-alpha.27` — production application
-- `plone/aurora-builder:1.0.0-alpha.27` — generated project and build dependencies
+- `plone/aurora-builder:1.0.0-alpha.27` — generated project, its dependencies and their pnpm store, to build projects on
 - `plone/aurora-dev:1.0.0-alpha.27` — development entrypoint
-- `plone/aurora-prod-config:1.0.0-alpha.27` — production runtime base
+- `plone/aurora-prod-config:1.0.0-alpha.27` — production runtime base: runs `node server.js ./build/server/index.js` on port 3000
 
 The workflow also creates compatible major, minor, and `latest` tags.
 

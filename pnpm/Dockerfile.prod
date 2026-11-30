@@ -36,5 +36,7 @@ EXPOSE 3000
 # listening socket as the frontend liveness signal instead.
 HEALTHCHECK --interval=10s --timeout=5s --start-period=30s CMD [ -n "$PORT" ] || PORT=3000 ; nc -w 1 127.0.0.1 "$PORT" </dev/null || exit 1
 
-ENTRYPOINT ["pnpm"]
-CMD ["start:prod"]
+# Run the production server of `@plone/aurora` with Node.js, not through pnpm.
+# pnpm would install the app's config dependencies again before it runs a
+# script: they link to the builder's pnpm store, which isn't in this image.
+CMD ["node", "server.js", "./build/server/index.js"]

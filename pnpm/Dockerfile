@@ -10,7 +10,8 @@ ARG BUILDER_REF=plone/aurora-builder:latest
 ARG PROD_CONFIG_REF=plone/aurora-prod-config:latest
 FROM ${BUILDER_REF} AS builder
 
-RUN --mount=type=cache,id=pnpm,target=/app/.pnpm-store,uid=1000 <<EOT
+# The builder's pnpm store already has the dependencies.
+RUN <<EOT
     set -e
     pnpm build
     rm -rf node_modules
@@ -25,12 +26,3 @@ LABEL maintainer="Plone Community <dev@plone.org>" \
       org.label-schema.vendor="Plone Foundation"
 
 COPY --from=builder /app/ /app/
-
-# Install the pnpm version declared by the Cookieplone-generated package.json.
-# pnpm >= 12 ships as a native binary that corepack only downloads the first
-# time pnpm runs, so run it once here instead of on every container start.
-RUN <<EOT
-    set -e
-    corepack install
-    pnpm --version
-EOT
