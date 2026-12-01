@@ -6,10 +6,10 @@ ARG AURORA_VERSION
 # commit here always scaffolds the same project -- bump it deliberately.
 # It must generate the thin app, which installs `@plone/aurora` from npm and
 # takes its versions from the pnpm catalog of `@plone/aurora`, and installs
-# `@plone/*` releases right away, despite pnpm's `minimumReleaseAge`
-# (plone/cookieplone-templates#513). Switch back to a release tag once one
-# includes it.
-ARG COOKIEPLONE_REPOSITORY_TAG=8fd8c2517bcfa6540c285005b825592dfd753de2
+# `@plone/*` releases right away, despite pnpm's `minimumReleaseAge`: the
+# `main` of cookieplone-templates after #513 and #517. Switch back to a release
+# tag once one includes them.
+ARG COOKIEPLONE_REPOSITORY_TAG=b04351899ba5de14714b724d40e4a2e8f4765bc7
 # 2.0.2 handles template names with `/` (plone/cookieplone#216); 2.0.0 exits
 # with an error after generating `sub/aurora_project`.
 ARG COOKIEPLONE_VERSION=2.0.2
