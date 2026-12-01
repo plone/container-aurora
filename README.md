@@ -28,14 +28,16 @@ the Cookieplone version (`COOKIEPLONE_VERSION`) and the
 
 ## Images
 
-For Aurora `1.0.0-alpha.29`, the release workflow publishes:
+Each release publishes four images, tagged with the Aurora version in
+[`version.txt`](./version.txt) (shown here as `<version>`):
 
-- `plone/aurora:1.0.0-alpha.29` — production application
-- `plone/aurora-builder:1.0.0-alpha.29` — generated project, its dependencies and their pnpm store, to build projects on
-- `plone/aurora-dev:1.0.0-alpha.29` — development entrypoint
-- `plone/aurora-prod-config:1.0.0-alpha.29` — production runtime base: runs `node server.js ./build/server/index.js` on port 3000
+- `plone/aurora:<version>` — production application
+- `plone/aurora-builder:<version>` — generated project, its dependencies and their pnpm store, to build projects on
+- `plone/aurora-dev:<version>` — development entrypoint
+- `plone/aurora-prod-config:<version>` — production runtime base: runs `node server.js ./build/server/index.js` on port 3000
 
-The workflow also creates compatible major, minor, and `latest` tags.
+The workflow also creates compatible major, minor, and `latest` tags. See the
+[tags on Docker Hub](https://hub.docker.com/r/plone/aurora/tags) for the versions available.
 
 ## Usage
 
