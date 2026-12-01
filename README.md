@@ -28,12 +28,12 @@ the Cookieplone version (`COOKIEPLONE_VERSION`) and the
 
 ## Images
 
-For Aurora `1.0.0-alpha.27`, the release workflow publishes:
+For Aurora `1.0.0-alpha.29`, the release workflow publishes:
 
-- `plone/aurora:1.0.0-alpha.27` — production application
-- `plone/aurora-builder:1.0.0-alpha.27` — generated project, its dependencies and their pnpm store, to build projects on
-- `plone/aurora-dev:1.0.0-alpha.27` — development entrypoint
-- `plone/aurora-prod-config:1.0.0-alpha.27` — production runtime base: runs `node server.js ./build/server/index.js` on port 3000
+- `plone/aurora:1.0.0-alpha.29` — production application
+- `plone/aurora-builder:1.0.0-alpha.29` — generated project, its dependencies and their pnpm store, to build projects on
+- `plone/aurora-dev:1.0.0-alpha.29` — development entrypoint
+- `plone/aurora-prod-config:1.0.0-alpha.29` — production runtime base: runs `node server.js ./build/server/index.js` on port 3000
 
 The workflow also creates compatible major, minor, and `latest` tags.
 
