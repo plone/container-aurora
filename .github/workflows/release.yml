@@ -85,6 +85,49 @@ jobs:
 
           echo "version=${version} is-tag=${IS_TAG} is-latest=${IS_LATEST}"
 
+      # A release of Plone Aurora publishes its packages to npm one after the
+      # other, and the version bump here may be pushed before the last of them
+      # is there: `pnpm install` in the builder image then fails with
+      # ERR_PNPM_NO_MATCHING_VERSION. So wait until `@plone/aurora` and every
+      # `@plone/*` package it depends on resolve on npm, and fail with a clear
+      # message if they don't within the timeout.
+      - name: Wait for the Plone Aurora release on npm
+        if: github.event_name != 'pull_request'
+        env:
+          AURORA_VERSION: ${{ steps.vars.outputs.aurora-version }}
+          TIMEOUT_SECONDS: 900
+          INTERVAL_SECONDS: 30
+        run: |
+          set -uo pipefail
+          deadline=$(( $(date +%s) + TIMEOUT_SECONDS ))
+
+          missing_packages() {
+            if ! npm view "@plone/aurora@${AURORA_VERSION}" version > /dev/null 2>&1; then
+              echo "@plone/aurora@${AURORA_VERSION}"
+              return
+            fi
+            npm view "@plone/aurora@${AURORA_VERSION}" dependencies --json \
+              | jq -r 'to_entries[] | select(.key | startswith("@plone/")) | "\(.key)@\(.value)"' \
+              | while read -r spec; do
+                  npm view "${spec}" version > /dev/null 2>&1 || echo "${spec}"
+                done
+          }
+
+          while true; do
+            missing=$(missing_packages)
+            if [ -z "${missing}" ]; then
+              echo "@plone/aurora@${AURORA_VERSION} and its @plone/* dependencies are on npm."
+              exit 0
+            fi
+            if [ "$(date +%s)" -ge "${deadline}" ]; then
+              echo "::error::Not on npm after ${TIMEOUT_SECONDS}s:"
+              echo "${missing}"
+              exit 1
+            fi
+            echo "Waiting for: $(echo "${missing}" | tr '\n' ' ')"
+            sleep "${INTERVAL_SECONDS}"
+          done
+
   lint:
     runs-on: ubuntu-24.04
     steps:
